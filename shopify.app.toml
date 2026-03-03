@@ -1,0 +1,710 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "71ce1d909de287b78dd85e7f0e7ea4b2"
+name = "Flow Email Notification"
+application_url = "https://shopify-notification-app.vercel.app/"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # ── Carts ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "carts/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "carts/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Channels ──
+  # Requires: read_publications
+  [[webhooks.subscriptions]]
+  topics = [ "channels/delete" ]
+  uri = "/webhooks/shopify"
+
+  # ── Checkouts ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "checkouts/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "checkouts/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "checkouts/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Collection Listings ──
+  # Requires: read_product_listings
+  [[webhooks.subscriptions]]
+  topics = [ "collection_listings/add" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collection_listings/remove" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collection_listings/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Collection Publications ──
+  # Requires: read_publications
+  [[webhooks.subscriptions]]
+  topics = [ "collection_publications/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collection_publications/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collection_publications/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Collections ──
+  # Requires: read_products
+  [[webhooks.subscriptions]]
+  topics = [ "collections/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collections/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "collections/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Companies (B2B) ──
+  # Requires: read_customers or read_companies
+  [[webhooks.subscriptions]]
+  topics = [ "companies/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "companies/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "companies/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Company Contact Roles ──
+  # Requires: read_customers or read_companies
+  [[webhooks.subscriptions]]
+  topics = [ "company_contact_roles/assign" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "company_contact_roles/revoke" ]
+  uri = "/webhooks/shopify"
+
+  # ── Company Contacts ──
+  # Requires: read_customers or read_companies
+  [[webhooks.subscriptions]]
+  topics = [ "company_contacts/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "company_contacts/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "company_contacts/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Company Locations ──
+  # Requires: read_customers or read_companies
+  [[webhooks.subscriptions]]
+  topics = [ "company_locations/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "company_locations/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "company_locations/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Customer Account Settings ──
+  [[webhooks.subscriptions]]
+  topics = [ "customer_account_settings/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Customer Groups (Segments/Saved Searches) ──
+  # Requires: read_customers
+  [[webhooks.subscriptions]]
+  topics = [ "customer_groups/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customer_groups/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customer_groups/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Customers ──
+  # Requires: read_customers
+  [[webhooks.subscriptions]]
+  topics = [ "customers/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers/disable" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers/enable" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers/merge" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers/update" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers_email_marketing_consent/update" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "customers_marketing_consent/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Discounts ──
+  # Requires: read_discounts
+  [[webhooks.subscriptions]]
+  topics = [ "discounts/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "discounts/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "discounts/redeemcode_added" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "discounts/redeemcode_removed" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "discounts/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Domains ──
+  [[webhooks.subscriptions]]
+  topics = [ "domains/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "domains/destroy" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "domains/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Draft Orders ──
+  # Requires: read_draft_orders
+  [[webhooks.subscriptions]]
+  topics = [ "draft_orders/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "draft_orders/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "draft_orders/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Fulfillment Events ──
+  # Requires: read_fulfillments
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_events/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_events/delete" ]
+  uri = "/webhooks/shopify"
+
+  # ── Fulfillment Orders ──
+  # Requires: read_merchant_managed_fulfillment_orders or read_assigned_fulfillment_orders
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/cancellation_request_accepted" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/cancellation_request_rejected" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/cancellation_request_submitted" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/cancelled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/fulfillment_request_accepted" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/fulfillment_request_rejected" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/fulfillment_request_submitted" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/fulfillment_service_failed_to_complete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/hold_released" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/line_items_prepared_for_local_delivery" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/line_items_prepared_for_pickup" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/merged" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/moved" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/order_routing_complete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/placed_on_hold" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/rescheduled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/scheduled_fulfillment_order_ready" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/split" ]
+  uri = "/webhooks/shopify"
+
+  # ── Fulfillment Holds ──
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_holds/added" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_holds/released" ]
+  uri = "/webhooks/shopify"
+
+  # ── Fulfillments ──
+  # Requires: read_fulfillments
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillments/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillments/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Inventory Items ──
+  # Requires: read_inventory or read_products
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_items/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_items/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_items/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Inventory Levels ──
+  # Requires: read_inventory
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/connect" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/disconnect" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Locales ──
+  # Requires: read_locales
+  [[webhooks.subscriptions]]
+  topics = [ "locales/create" ]
+  uri = "/webhooks/shopify"
+
+  # locales/destroy removed — not supported in api_version 2025-01
+
+  [[webhooks.subscriptions]]
+  topics = [ "locales/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Locations ──
+  # Requires: read_locations
+  [[webhooks.subscriptions]]
+  topics = [ "locations/activate" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "locations/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "locations/deactivate" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "locations/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "locations/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Markets ──
+  # Requires: read_markets
+  [[webhooks.subscriptions]]
+  topics = [ "markets/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "markets/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "markets/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Metafield Definitions ──
+  # Requires: read_content
+  [[webhooks.subscriptions]]
+  topics = [ "metafield_definitions/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "metafield_definitions/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "metafield_definitions/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Metaobjects ──
+  # IMPORTANT: Metaobject webhooks REQUIRE a filter parameter (type:your_metaobject_type)
+  # These CANNOT be fully configured in TOML without a filter.
+  # Configure them via GraphQL API using webhookSubscriptionCreate with a filter.
+  # They are listed here for reference but commented out — use app.metaobjects.tsx UI instead.
+  # [[webhooks.subscriptions]]
+  # topics = [ "metaobjects/create" ]
+  # uri = "/webhooks/shopify"
+  # filter = "type:your_metaobject_type"
+  #
+  # [[webhooks.subscriptions]]
+  # topics = [ "metaobjects/delete" ]
+  # uri = "/webhooks/shopify"
+  # filter = "type:your_metaobject_type"
+  #
+  # [[webhooks.subscriptions]]
+  # topics = [ "metaobjects/update" ]
+  # uri = "/webhooks/shopify"
+  # filter = "type:your_metaobject_type"
+
+  # ── Orders ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "orders/cancelled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/edited" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/fulfilled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/paid" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/partially_fulfilled" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/updated" ]
+  uri = "/webhooks/shopify"
+
+  # ── Order Transactions ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "order_transactions/create" ]
+  uri = "/webhooks/shopify"
+
+  # ── Payment Terms ──
+  # Requires: read_payment_terms
+  [[webhooks.subscriptions]]
+  topics = [ "payment_terms/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "payment_terms/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "payment_terms/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Product Listings ──
+  # Requires: read_product_listings
+  [[webhooks.subscriptions]]
+  topics = [ "product_listings/add" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "product_listings/remove" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "product_listings/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Product Publications ──
+  # Requires: read_publications
+  [[webhooks.subscriptions]]
+  topics = [ "product_publications/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "product_publications/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "product_publications/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Products ──
+  # Requires: read_products
+  [[webhooks.subscriptions]]
+  topics = [ "products/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "products/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "products/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Delivery Profiles ──
+  # Requires: read_shipping
+  [[webhooks.subscriptions]]
+  topics = [ "profiles/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "profiles/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "profiles/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Refunds ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "refunds/create" ]
+  uri = "/webhooks/shopify"
+
+  # ── Returns ──
+  # Requires: read_returns or read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "returns/approve" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/cancel" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/close" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/decline" ]
+  uri = "/webhooks/shopify"
+
+  # returns/process removed — not supported in api_version 2025-01
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/reopen" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/request" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "returns/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Reverse Deliveries ──
+  # Requires: read_returns
+  [[webhooks.subscriptions]]
+  topics = [ "reverse_deliveries/attach_deliverable" ]
+  uri = "/webhooks/shopify"
+
+  # ── Reverse Fulfillment Orders ──
+  # Requires: read_returns
+  [[webhooks.subscriptions]]
+  topics = [ "reverse_fulfillment_orders/dispose" ]
+  uri = "/webhooks/shopify"
+
+  # ── Segments ──
+  # Requires: read_customers
+  [[webhooks.subscriptions]]
+  topics = [ "segments/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "segments/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "segments/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Selling Plan Groups ──
+  # Requires: read_products
+  [[webhooks.subscriptions]]
+  topics = [ "selling_plan_groups/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "selling_plan_groups/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "selling_plan_groups/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Shipping ──
+  # Requires: read_shipping
+  # shipping_addresses/create and shipping_addresses/update removed — not supported webhook topics
+  [[webhooks.subscriptions]]
+  topics = [ "delivery_promise_settings/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Shop ──
+  [[webhooks.subscriptions]]
+  topics = [ "shop/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Tender Transactions ──
+  # Requires: read_orders
+  [[webhooks.subscriptions]]
+  topics = [ "tender_transactions/create" ]
+  uri = "/webhooks/shopify"
+
+  # ── Themes ──
+  # Requires: read_themes
+  [[webhooks.subscriptions]]
+  topics = [ "themes/create" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "themes/delete" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "themes/publish" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "themes/update" ]
+  uri = "/webhooks/shopify"
+
+  # ── Product Variants (Stock) ──
+  # Requires: read_products
+  [[webhooks.subscriptions]]
+  topics = [ "variants/in_stock" ]
+  uri = "/webhooks/shopify"
+
+  [[webhooks.subscriptions]]
+  topics = [ "variants/out_of_stock" ]
+  uri = "/webhooks/shopify"
+
+  # ── Bulk Operations ──
+  [[webhooks.subscriptions]]
+  topics = [ "bulk_operations/finish" ]
+  uri = "/webhooks/shopify"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,read_orders,write_metaobject_definitions,read_draft_orders,read_customers,read_companies,read_inventory,read_publications,read_content,read_metaobjects,write_metaobjects,read_metaobject_definitions,read_fulfillments,read_locations,read_shipping,read_themes,read_locales,read_markets,read_returns,read_discounts,read_product_listings,read_payment_terms,read_assigned_fulfillment_orders,read_merchant_managed_fulfillment_orders,read_third_party_fulfillment_orders,read_customer_merge"
+
+[auth]
+redirect_urls = [
+  "https://shopify-notification-app.vercel.app/auth/callback",
+  "https://shopify-notification-app.vercel.app/auth/shopify/callback",
+  "https://shopify-notification-app.vercel.app/api/auth/callback"
+]
